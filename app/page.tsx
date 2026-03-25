@@ -262,9 +262,9 @@ export default function Home() {
       </header>
 
       {/* Main Content - 移动端单列 */}
-      <main className="max-w-3xl mx-auto px-4 py-6">
+      <main className="max-w-3xl mx-auto px-4 py-4">
         {/* 今日比赛 */}
-        <Card className="mb-6 border border-gray-100 shadow-sm">
+        <Card className="mb-4 border border-gray-100 shadow-sm">
           <CardHeader className="pb-3">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
@@ -281,40 +281,40 @@ export default function Home() {
               {todayGames.map((game) => (
                 <div 
                   key={game.id} 
-                  className="p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors"
+                  className="p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors"
                 >
                   {/* 主队 */}
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center space-x-2">
                       <img 
                         src={game.homeTeam.logo} 
                         alt={game.homeTeam.name} 
-                        className="w-10 h-10 object-contain"
+                        className="w-8 h-8 object-contain"
                       />
                       <div>
-                        <div className="font-semibold text-gray-900">{game.homeTeam.name}</div>
+                        <div className="font-semibold text-gray-900 text-sm">{game.homeTeam.name}</div>
                         <div className="text-xs text-gray-500">{game.homeTeam.record}</div>
                       </div>
                     </div>
-                    <div className="text-2xl font-bold text-gray-900">
+                    <div className="text-xl font-bold text-gray-900">
                       {game.status === '已结束' ? game.homeTeam.score : ''}
                     </div>
                   </div>
                   
                   {/* 客队 */}
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
+                    <div className="flex items-center space-x-2">
                       <img 
                         src={game.awayTeam.logo} 
                         alt={game.awayTeam.name} 
-                        className="w-10 h-10 object-contain"
+                        className="w-8 h-8 object-contain"
                       />
                       <div>
-                        <div className="font-semibold text-gray-900">{game.awayTeam.name}</div>
+                        <div className="font-semibold text-gray-900 text-sm">{game.awayTeam.name}</div>
                         <div className="text-xs text-gray-500">{game.awayTeam.record}</div>
                       </div>
                     </div>
-                    <div className="text-2xl font-bold text-gray-900">
+                    <div className="text-xl font-bold text-gray-900">
                       {game.status === '已结束' ? game.awayTeam.score : ''}
                     </div>
                   </div>
@@ -336,7 +336,7 @@ export default function Home() {
         </Card>
 
         {/* 联盟排名 */}
-        <Card className="mb-6 border border-gray-100 shadow-sm">
+        <Card className="mb-4 border border-gray-100 shadow-sm">
           <CardHeader className="pb-3">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
@@ -374,7 +374,7 @@ export default function Home() {
         </Card>
 
         {/* 球星排行榜 */}
-        <Card className="mb-6 border border-gray-100 shadow-sm">
+        <Card className="mb-4 border border-gray-100 shadow-sm">
           <CardHeader className="pb-3">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
@@ -387,16 +387,16 @@ export default function Home() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {topPlayers.map((player) => (
                 <div 
                   key={player.id}
-                  className="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
+                  className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
                 >
                   <img 
                     src={player.avatar} 
                     alt={player.name}
-                    className="w-14 h-14 rounded-full object-cover bg-gray-100"
+                    className="w-12 h-12 rounded-full object-cover bg-gray-100"
                     onError={(e) => {
                       // 如果加载失败，隐藏图片显示缩写
                       e.currentTarget.style.display = 'none'
@@ -411,10 +411,10 @@ export default function Home() {
                         {player.rating}
                       </Badge>
                     </div>
-                    <div className="text-xs text-gray-500 mb-2">
+                    <div className="text-xs text-gray-500 mb-1">
                       {player.team} • {player.position}
                     </div>
-                    <div className="flex space-x-4">
+                    <div className="flex space-x-3">
                       <div className="text-center">
                         <div className="text-sm font-bold text-gray-800">{player.ppg}</div>
                         <div className="text-xs text-gray-500">得分</div>
@@ -436,7 +436,7 @@ export default function Home() {
         </Card>
 
         {/* 最新新闻 */}
-        <Card className="mb-6 border border-gray-100 shadow-sm">
+        <Card className="mb-4 border border-gray-100 shadow-sm">
           <CardHeader className="pb-3">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
@@ -453,7 +453,7 @@ export default function Home() {
               {leagueNews.map((news) => (
                 <div 
                   key={news.id}
-                  className="p-4 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer"
+                  className="p-3 rounded-lg border border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer"
                 >
                   <div className="flex items-start justify-between mb-2">
                     <h4 className="text-sm font-semibold text-gray-900 leading-relaxed">
